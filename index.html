@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Year, Clarrisa!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Dancing+Script:wght@600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ambient floating particles & fireworks canvas -->
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- Background Music & Speaker Toggle -->
+  <audio id="bg-music" src="it-might-be-you.mp3" loop preload="auto"></audio>
+  <button id="music-toggle" class="music-btn" type="button" aria-label="Mute or unmute background music" title="Toggle music">
+    <span id="music-icon" aria-hidden="true">&#128266;</span>
+  </button>
+
+  <!-- ==================== PAGE 1: HAPPY NEW YEAR ==================== -->
+  <section id="page-home" class="page active pubmat-page" aria-label="Happy New Year">
+    <div class="pubmat-stage">
+      <img class="pubmat-bg" src="page1.jpg" alt="Happy New Year, Clarrisa!" />
+      <button
+        id="open-number-btn"
+        class="hotspot hotspot-number"
+        type="button"
+        aria-label="Tap 2027 to open"
+      ></button>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 2: FOR YOU ==================== -->
+  <section id="page-hub" class="page pubmat-page" aria-label="For you">
+    <div class="pubmat-stage">
+      <img class="pubmat-bg" src="page2.jpg" alt="For you" />
+      <button class="hotspot hotspot-flower" data-target="page-flowers" type="button" aria-label="Click to view flowers"></button>
+      <button class="hotspot hotspot-letter" data-target="page-letter" type="button" aria-label="Click to read letter"></button>
+      <button class="hotspot hotspot-camera" data-target="page-moments" type="button" aria-label="Click to view moments"></button>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 3A: LOVE LETTER ==================== -->
+  <section id="page-letter" class="page pubmat-page" aria-label="Love Letter">
+    <div class="pubmat-stage pubmat-stage-letter">
+      <img class="pubmat-bg" src="letter.jpg" alt="Love Letter" />
+    </div>
+    <button class="back-btn" data-target="page-hub" type="button">
+      <span class="back-icon">&laquo;</span> BACK
+    </button>
+  </section>
+
+  <!-- ==================== PAGE 3B: FLOWERS FOR YOU ==================== -->
+  <section id="page-flowers" class="page pubmat-page" aria-label="Flowers for you">
+    <div class="pubmat-stage">
+      <img class="pubmat-bg" src="flowers.jpg" alt="Flowers for you" />
+      <img class="pubmat-bg flowers-note-open" src="flowers.jpg" alt="" aria-hidden="true" />
+    </div>
+    <button class="back-btn" data-target="page-hub" type="button">
+      <span class="back-icon">&laquo;</span> BACK
+    </button>
+  </section>
+
+  <!-- ==================== PAGE 3C: MOMENTS WORTH KEEPING ==================== -->
+  <section id="page-moments" class="page" aria-label="Moments worth keeping">
+    <div class="heart-garland top-garland" aria-hidden="true"></div>
+
+    <div class="moments-layout">
+      <div class="moments-left">
+        <h2 class="script-title moments-title">Moments worth<br />keeping.</h2>
+
+        <div class="airmail-card">
+          <p>
+            It may have only been one gala, but it gave me pictures and memories I'm genuinely happy to look back on. More pictures, and more moments together this 2027?
+          </p>
+        </div>
+      </div>
+
+      <div class="moments-right">
+        <!-- Heart-shaped Polaroid Collage -->
+        <div class="heart-collage" id="heart-collage" aria-label="Heart-shaped polaroid collage">
+          <!-- 12 Polaroids positioned in a clean heart silhouette -->
+          <div class="polaroid p-1" style="--rot: -8deg;"><div class="polaroid-img"><img src="1.jpg" alt="Moment 1" /></div></div>
+          <div class="polaroid p-2" style="--rot: 5deg;"><div class="polaroid-img"><img src="2.jpg" alt="Moment 2" /></div></div>
+          <div class="polaroid p-3" style="--rot: -5deg;"><div class="polaroid-img"><img src="3.jpg" alt="Moment 3" /></div></div>
+          <div class="polaroid p-4" style="--rot: 8deg;"><div class="polaroid-img"><img src="4.jpg" alt="Moment 4" /></div></div>
+
+          <div class="polaroid p-5" style="--rot: -10deg;"><div class="polaroid-img"><img src="5.jpg" alt="Moment 5" /></div></div>
+          <div class="polaroid p-6" style="--rot: 4deg;"><div class="polaroid-img"><img src="6.jpg" alt="Moment 6" /></div></div>
+          <div class="polaroid p-7" style="--rot: -4deg;"><div class="polaroid-img"><img src="7.jpg" alt="Moment 7" /></div></div>
+          <div class="polaroid p-8" style="--rot: 10deg;"><div class="polaroid-img"><img src="8.jpg" alt="Moment 8" /></div></div>
+
+          <div class="polaroid p-9" style="--rot: -6deg;"><div class="polaroid-img"><img src="9.jpg" alt="Moment 9" /></div></div>
+          <div class="polaroid p-10" style="--rot: 6deg;"><div class="polaroid-img"><img src="10.jpg" alt="Moment 10" /></div></div>
+
+          <div class="polaroid p-11" style="--rot: -3deg;"><div class="polaroid-img"><img src="11.jpg" alt="Moment 11" /></div></div>
+          <div class="polaroid p-12" style="--rot: 0deg;"><div class="polaroid-img"><img src="1.jpg" alt="Moment 12" /></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="heart-garland bottom-garland" aria-hidden="true"></div>
+
+    <button class="back-btn" data-target="page-hub" type="button">
+      <span class="back-icon">&laquo;</span> BACK
+    </button>
+  </section>
+
+  <!-- Lightbox Modal for Polaroid Pictures -->
+  <div id="photo-lightbox" class="lightbox" aria-hidden="true" role="dialog" aria-label="Enlarged photo">
+    <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Close photo">&times;</button>
+    <img id="lightbox-img" class="lightbox-img" src="" alt="Enlarged moment" />
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
